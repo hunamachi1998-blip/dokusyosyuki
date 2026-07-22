@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>記事アーカイブ | 読書酒紀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #F4DEC0;
+    --cream-paper: #FBF2E2;
+    --ink: #241C14;
+    --orange-deep: #C85A2B;
+    --orange-mid: #E8935B;
+    --orange-line: #B24B22;
+    --white: #FFFBF3;
+    --ribbon: #7A2E1D;
+
+    --font-display: "Shippori Mincho", serif;
+    --font-body: "Zen Kaku Gothic New", sans-serif;
+    --font-mono: "Space Mono", monospace;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height:1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width: 1120px; margin:0 auto; padding: 0 32px; }
+
+  header{
+    position: sticky; top:0; z-index:50;
+    background: rgba(244,222,192,0.9);
+    backdrop-filter: blur(6px);
+    border-bottom: 1.5px solid var(--orange-line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 16px 32px; max-width:1120px; margin:0 auto;
+  }
+  .logo{
+    font-family: var(--font-display); font-weight:800; font-size:22px;
+    letter-spacing:0.08em; display:flex; align-items:center; gap:10px;
+  }
+  .logo span{
+    font-family: var(--font-mono); font-size:10px; color: var(--orange-deep);
+    border:1px solid var(--orange-deep); padding:2px 6px; border-radius:3px;
+  }
+  .navlinks{ display:flex; align-items:center; gap:28px; }
+  .navlinks a{ font-size:14px; font-weight:500; }
+  .navlinks a.tab{
+    font-family: var(--font-mono);
+    background: var(--ink); color: var(--cream-paper);
+    padding:8px 16px; border-radius:20px; font-size:12px;
+  }
+  .navlinks a.tab:hover{ background: var(--orange-deep); }
+
+  .page-head{ padding: 64px 0 40px; }
+  .eyebrow{
+    font-family: var(--font-mono); font-size:12px; letter-spacing:0.18em;
+    color: var(--orange-deep); display:flex; align-items:center; gap:10px; margin-bottom: 14px;
+  }
+  .eyebrow::before{ content:""; width:26px; height:1px; background: var(--orange-deep); }
+  .page-head h1{
+    font-family: var(--font-display); font-size: clamp(30px, 4vw, 44px); font-weight:800;
+  }
+  .page-head p{ margin-top: 16px; color:#4a3a2a; max-width: 56ch; font-size:15px; }
+
+  .divider{
+    height:1px;
+    background: repeating-linear-gradient(90deg, var(--orange-line) 0 8px, transparent 8px 14px);
+  }
+
+  .archive-grid{
+    padding: 56px 0 40px;
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .ep-card{
+    background: var(--white);
+    border: 1.5px solid var(--ink);
+    border-radius: 18px;
+    overflow:hidden;
+    transition: transform .2s ease, box-shadow .2s ease;
+    display:flex; flex-direction:column;
+  }
+  .ep-card:hover{ transform: translateY(-6px); box-shadow: 8px 8px 0 var(--orange-mid); }
+  .ep-cover{
+    height: 150px;
+    background: var(--orange-mid);
+    position:relative;
+    overflow:hidden;
+  }
+  .ep-cover img{
+    width:100%; height:100%; object-fit:cover; display:block;
+  }
+  .ep-num{
+    position:absolute; left:14px; bottom:14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--white);
+    background: var(--ribbon);
+    padding: 5px 12px;
+    border-radius: 20px;
+  }
+  .ep-body{ padding: 22px 24px 26px; flex:1; display:flex; flex-direction:column; }
+  .ep-date{ font-family: var(--font-mono); font-size:11px; color: var(--orange-deep); min-height:14px; }
+  .ep-body h3{
+    font-family: var(--font-display); font-size: 19px; margin: 10px 0 10px; line-height:1.5;
+  }
+  .ep-body p{ font-size: 13.5px; color:#4a3a2a; flex:1; }
+  .ep-read{
+    margin-top: 16px; font-size:12px; font-family: var(--font-mono);
+    color: var(--ink); display:flex; align-items:center; gap:6px;
+  }
+
+  .pagination{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    padding: 8px 0 64px;
+    flex-wrap: wrap;
+  }
+  .page-btn{
+    font-family: var(--font-mono);
+    font-size: 13px;
+    width: 38px; height: 38px;
+    display:flex; align-items:center; justify-content:center;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    background: var(--cream-paper);
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease;
+  }
+  .page-btn:hover{ background: var(--ink); color: var(--cream-paper); }
+  .page-btn.active{ background: var(--orange-deep); border-color: var(--orange-deep); color: var(--white); }
+  .page-btn.navbtn{ width:auto; padding:0 16px; border-radius:20px; }
+  .page-btn[disabled]{ opacity:.35; cursor:default; pointer-events:none; }
+
+  footer{ padding: 48px 0 40px; text-align:center; }
+  footer p{ font-size:12px; color:#6b5843; font-family: var(--font-mono); }
+
+  @media (max-width: 900px){
+    .archive-grid{ grid-template-columns: 1fr 1fr; }
+    .navlinks a:not(.tab){ display:none; }
+  }
+  @media (max-width: 600px){
+    .archive-grid{ grid-template-columns: 1fr; }
+    .wrap{ padding:0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">読書酒紀<span>DOKUSHO-SHUKI</span></div>
+    <div class="navlinks">
+      <a href="index.html#overview">番組概要</a>
+      <a href="index.html#personality">パーソナリティ</a>
+      <a href="index.html#sns">SNS</a>
+      <a href="index.html" class="tab">← トップへ戻る</a>
+    </div>
+  </div>
+</header>
+
+<section class="page-head wrap">
+  <div class="eyebrow">EPISODE ARCHIVE</div>
+  <h1>記事アーカイブ</h1>
+  <p>各回の放送後記（note）へのリンク集です。担当パーソナリティが番組の感想や、取り上げた本について綴っています。</p>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<section class="wrap">
+  <div class="archive-grid" id="archiveGrid"></div>
+  <div class="pagination" id="pagination"></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 読書酒紀 All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script>
+  // newest first, exactly as supplied by the show
+  const ARTICLES = [
+    { ep:"52", date:"2026.06.26", theme:"壁（後半）", url:"https://note.com/clever_sedum972/n/n039a266a66ac", img:"289568056/rectangle_large_type_2_f09e0d58477122efe5c91b64f3fa450e.jpeg" },
+    { ep:"51", date:"2026.06.20", theme:"壁（前半）", url:"https://note.com/clever_sedum972/n/ne6f36e7763f7", img:"289569011/rectangle_large_type_2_57270fbd3c39acd62e30013573f2add3.jpeg" },
+    { ep:"49・50", date:"2026.05.15", theme:"読書", url:"https://note.com/clever_sedum972/n/ncc47736c06a5", img:"278835756/rectangle_large_type_2_8953f4710240d8d4899947ca96b23411.jpeg" },
+    { ep:"48", date:"2026.04.11", theme:"洗い（後半）", url:"https://note.com/clever_sedum972/n/n08b0fbaf6f63", img:"278839467/rectangle_large_type_2_7b5b5346eacc0ddf16693b00191e756b.jpeg" },
+    { ep:"47", date:"2026.04.10", theme:"洗い（前半）", url:"https://note.com/clever_sedum972/n/n164411f6c7e1", img:"268734719/rectangle_large_type_2_77929212fd425cd8177872506f3787f9.jpeg" },
+    { ep:"46", date:"2026.03.13", theme:"笑い（後半）", url:"https://note.com/clever_sedum972/n/n821d789770c6", img:"259234866/rectangle_large_type_2_32122dd21a4c59623cfe69d46db6931b.jpeg" },
+    { ep:"45", date:"2026.03.07", theme:"笑い（前半）", url:"https://note.com/clever_sedum972/n/n74161dd04915", img:"259234143/rectangle_large_type_2_065b8bda2e09103b5d693ba1556ac0ba.jpeg" },
+    { ep:"44", date:"2026.02.20", theme:"遊戯（後半）", url:"https://note.com/clever_sedum972/n/n248b4717d5d4", img:"251823455/rectangle_large_type_2_09062edce283089f4217d571088ec653.jpeg" },
+    { ep:"43", date:"2026.02.06", theme:"遊戯（前半）", url:"https://note.com/clever_sedum972/n/ne64ea9606492", img:"252741295/rectangle_large_type_2_506a87152e006876618697fd3a49de2c.jpeg" },
+    { ep:"42", date:"2026.01.16", theme:"悪癖（後半）", url:"https://note.com/clever_sedum972/n/nad6666d583f2", img:"242348314/rectangle_large_type_2_5aa81044fa8ba993c0da753210e36e73.jpeg" },
+    { ep:"41", date:"2026.01.02", theme:"悪癖（前半）", url:"https://note.com/clever_sedum972/n/nadebf2efe733", img:"242841991/rectangle_large_type_2_1625b2bb4b8a0208e633da854353623b.jpeg" },
+    { ep:"40", date:"2025.12.19", theme:"猫（後半）", url:"https://note.com/clever_sedum972/n/n1d5ea8081a81", img:"234372367/rectangle_large_type_2_88ba1080c4cf09a726e37e2ffcf4bb44.jpeg" },
+    { ep:"39", date:"2025.12.12", theme:"猫（前半）", url:"https://note.com/clever_sedum972/n/n6b8bc30e9a9c", img:"234372507/rectangle_large_type_2_fd3dfa50086dcc55445770a4869732fd.jpeg" },
+    { ep:"38", date:"2025.11.21", theme:"絶食（後半）", url:"https://note.com/clever_sedum972/n/nf519637e0a35", img:"227914614/rectangle_large_type_2_fae77dfb55b774643582ae164aac911c.jpeg" },
+    { ep:"37", date:"2025.11.14", theme:"絶食（前半）", url:"https://note.com/clever_sedum972/n/n8d7d946e187a", img:"227915455/rectangle_large_type_2_20ebbc5c01f4738591b3b3db1c55d1a9.jpeg" },
+    { ep:"36", date:"2025.10.24", theme:"山（後半）", url:"https://note.com/clever_sedum972/n/n2b39f1e19f28", img:"219973521/rectangle_large_type_2_41be3e74e3f00402b03366fe056fe3b6.jpeg" },
+    { ep:"35", date:"2025.10.17", theme:"山（前半）", url:"https://note.com/clever_sedum972/n/n51f1171c68f5", img:"219972793/rectangle_large_type_2_f81c36267da59a134c854b2495f95f89.jpeg" },
+    { ep:"34", date:"2025.09.26", theme:"旅行", url:"https://note.com/clever_sedum972/n/nabb7998026fb", img:"213568366/rectangle_large_type_2_1d06d8eaeb11821b0059a440ab9168b8.png" },
+    { ep:"33", date:"2025.09.10", theme:"旅行", url:"https://note.com/clever_sedum972/n/n7a057cc4a720", img:"214441107/rectangle_large_type_2_9aa6f8cb3718c1f52657934f3d252375.png" },
+    { ep:"32", date:"2025.08.08", theme:"狂気", url:"https://note.com/clever_sedum972/n/nc99e3d34896f", img:"206628488/rectangle_large_type_2_6eb54d95b4d54bd7eb57d7aaecd15c53.jpeg" },
+    { ep:"31", date:"2025.08.08", theme:"狂気", url:"https://note.com/clever_sedum972/n/nddabd73f22c2", img:"206628737/rectangle_large_type_2_144033b5b613aaa82df468adbe83eb63.jpeg" },
+    { ep:"30", date:"2025.07.05", theme:"咆哮", url:"https://note.com/clever_sedum972/n/n5e43942c27de", img:"199962628/rectangle_large_type_2_e0a3def3c12749046555e90d051cc888.png" },
+    { ep:"29", date:"2025.07.05", theme:"咆哮", url:"https://note.com/clever_sedum972/n/n6ab0201656f0", img:"199962870/rectangle_large_type_2_f196e8deb3892025e2412bf731da1c1f.png" },
+    { ep:"28", date:"2025.06.03", theme:"速度", url:"https://note.com/clever_sedum972/n/n09582b60b934", img:"193996160/rectangle_large_type_2_95398ea4ec00e9a69520b5da96cc1cbc.jpeg" },
+    { ep:"26", date:"2025.05.04", theme:"芳香", url:"https://note.com/clever_sedum972/n/ndd13675d2fa4", img:"187068502/rectangle_large_type_2_1d807d42b4351b9dc465b8c62f245eca.png" },
+    { ep:"25", date:"2025.04.30", theme:"芳香", url:"https://note.com/clever_sedum972/n/nd60fcd08a643", img:"187158288/rectangle_large_type_2_53542dfe622840ae3e44ecfa84e4b38c.png" },
+    { ep:"24", date:"2025.03.30", theme:"名前", url:"https://note.com/clever_sedum972/n/n7cb4df9ac371", img:"181645020/rectangle_large_type_2_dcb932d331d5ff8b8384666d5fcbeed4.png" },
+    { ep:"23", date:"2025.03.30", theme:"名前", url:"https://note.com/clever_sedum972/n/n88cc67e5a4e4", img:"181644436/rectangle_large_type_2_560db112044b1639b5014f1eaf09d107.png" },
+    { ep:"22", date:"2025.02.28", theme:"微生物", url:"https://note.com/clever_sedum972/n/ne86891e9e36c", img:"176680457/rectangle_large_type_2_1104225330a9f5c41e548b201a960a17.png" },
+    { ep:"21", date:"2025.02.28", theme:"微生物", url:"https://note.com/clever_sedum972/n/n408699bfa847", img:"176810120/rectangle_large_type_2_04a3c6ccacd462837a8d559a1a6abb69.png" },
+    { ep:"20", date:"2025.01.31", theme:"徒歩", url:"https://note.com/clever_sedum972/n/n5442cf94192a", img:"171309650/rectangle_large_type_2_7009c0750b375febc4262c21ed3515b6.png" },
+    { ep:"19", date:"2025.01.31", theme:"徒歩", url:"https://note.com/clever_sedum972/n/n721029dbf338", img:"172367288/rectangle_large_type_2_c4061eed6f42e4cafebbb2eedf3d5150.png" },
+    { ep:"18", date:"2024.12.28", theme:"橋", url:"https://note.com/clever_sedum972/n/ncd4908daa397", img:"171309141/rectangle_large_type_2_b0741ca5367d26f550361b2042f7ceb1.png" },
+    { ep:"17", date:"2024.12.28", theme:"橋", url:"https://note.com/clever_sedum972/n/na0f05493708b", img:"166628639/rectangle_large_type_2_01157526d87a4853d03bec0b520e52f4.png" },
+    { ep:"16", date:"2024.11.30", theme:"無電", url:"https://note.com/clever_sedum972/n/n89cdcb7d7955", img:"166597961/rectangle_large_type_2_a65c7a4a46cb3a55bf363813460d3b09.png" },
+    { ep:"15", date:"2024.11.21", theme:"無電", url:"https://note.com/clever_sedum972/n/nfc5bce5ecea8", img:"161605522/rectangle_large_type_2_e7af277ad7a00dec2bd41b11580aa602.png" },
+    { ep:"14", date:"2024.11.05", theme:"制服", url:"https://note.com/clever_sedum972/n/n50c5d0a50aeb", img:"160338337/rectangle_large_type_2_ecffe22a851b9020b7b6b260a0546f69.png" },
+    { ep:"13", date:"2024.10.11", theme:"制服", url:"https://note.com/clever_sedum972/n/n3299d89c55af", img:"157565186/rectangle_large_type_2_3351cbe32635f985b67302a95b09ffca.png" },
+    { ep:"12", date:"2024.10.03", theme:"病気", url:"https://note.com/clever_sedum972/n/n06fcfaeb2687", img:"156625919/rectangle_large_type_2_1cc7e79069973cf06749352111d9e574.png" },
+    { ep:"11", date:"2024.09.15", theme:"病気", url:"https://note.com/clever_sedum972/n/n731910d40561", img:"156625587/rectangle_large_type_2_c0b1bc8f77b3208a7a75402a1250de38.png" },
+    { ep:"10", date:"2024.07.31", theme:"", url:"https://note.com/clever_sedum972/n/n7623867aa7f3", img:"164448549/rectangle_large_type_2_18792241424628e2bd07f46b9ba4d4fa.png" },
+    { ep:"9",  date:"2024.08.06", theme:"", url:"https://note.com/clever_sedum972/n/n5698185e7b4f", img:"164448373/rectangle_large_type_2_75755e650eed3c59abf323fba1e28be6.png" },
+    { ep:"8",  date:"2024.06.14", theme:"", url:"https://note.com/clever_sedum972/n/nfd170dbf1479", img:"148955949/rectangle_large_type_2_93e8fc23f9e96e9ec7c17c39a49a24e8.png" },
+    { ep:"7",  date:"2024.06.14", theme:"", url:"https://note.com/clever_sedum972/n/n6b79ef5cbdf1", img:"148955546/rectangle_large_type_2_09e4cc98f4b21da5476e75573798ba42.png" },
+    { ep:"6",  date:"2024.05.04", theme:"", url:"https://note.com/clever_sedum972/n/n42daea6c6ba5", img:"148835093/rectangle_large_type_2_a21402fd338d2df019b9479cd77180de.png" },
+    { ep:"5",  date:"2024.05.03", theme:"", url:"https://note.com/clever_sedum972/n/n5c1367af408d", img:"148834764/rectangle_large_type_2_e781949c040ef9443eada580cd3b5c6d.png" },
+    { ep:"4",  date:"2024.02.12", theme:"", url:"https://note.com/clever_sedum972/n/n84ab494388c6", img:"148837075/rectangle_large_type_2_d518edeabb74085ee8d50e95995c85ff.png" },
+    { ep:"3",  date:"2024.02.12", theme:"", url:"https://note.com/clever_sedum972/n/nabd583f966dc", img:"148830772/rectangle_large_type_2_ee317c4c44158cb96b160d2293e447d7.png" },
+    { ep:"1",  date:"2024.01.22", theme:"", url:"https://note.com/clever_sedum972/n/n4f50ab03c714", img:"148831052/rectangle_large_type_2_f854f95b7c2dddc4a2aaa4f98545e688.png" }
+  ];
+
+  const PER_PAGE = 10;
+  const grid = document.getElementById('archiveGrid');
+  const pagination = document.getElementById('pagination');
+  let currentPage = 1;
+  const totalPages = Math.ceil(ARTICLES.length / PER_PAGE);
+
+  function imgUrl(item){
+    return `https://assets.st-note.com/production/uploads/images/${item.img}?width=600&quality=90`;
+  }
+
+  function renderPage(page){
+    currentPage = page;
+    grid.innerHTML = '';
+    const start = (page - 1) * PER_PAGE;
+    const items = ARTICLES.slice(start, start + PER_PAGE);
+    items.forEach(item => {
+      const title = item.theme ? `テーマ：${item.theme}` : `放送後記`;
+      const a = document.createElement('a');
+      a.className = 'ep-card';
+      a.href = item.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.innerHTML = `
+        <div class="ep-cover">
+          <img src="${imgUrl(item)}" alt="読書酒紀 第${item.ep}回 ${item.theme}" loading="lazy">
+          <span class="ep-num">EP. ${item.ep}</span>
+        </div>
+        <div class="ep-body">
+          <div class="ep-date">${item.date}</div>
+          <h3>${title}</h3>
+          <p>「読書酒紀」第${item.ep}回の放送後記です。番組で語った内容や、取り上げた本についてのふりかえりをnoteで公開しています。</p>
+          <div class="ep-read">noteで読む →</div>
+        </div>`;
+      grid.appendChild(a);
+    });
+    renderPagination();
+    window.scrollTo({ top: document.querySelector('.page-head').offsetTop, behavior: 'smooth' });
+  }
+
+  function renderPagination(){
+    pagination.innerHTML = '';
+    const prev = document.createElement('button');
+    prev.className = 'page-btn navbtn';
+    prev.textContent = '← 前へ';
+    prev.disabled = currentPage === 1;
+    prev.onclick = () => renderPage(currentPage - 1);
+    pagination.appendChild(prev);
+
+    for(let i = 1; i <= totalPages; i++){
+      const btn = document.createElement('button');
+      btn.className = 'page-btn' + (i === currentPage ? ' active' : '');
+      btn.textContent = i;
+      btn.onclick = () => renderPage(i);
+      pagination.appendChild(btn);
+    }
+
+    const next = document.createElement('button');
+    next.className = 'page-btn navbtn';
+    next.textContent = '次へ →';
+    next.disabled = currentPage === totalPages;
+    next.onclick = () => renderPage(currentPage + 1);
+    pagination.appendChild(next);
+  }
+
+  renderPage(1);
+</script>
+
+</body>
+</html>
