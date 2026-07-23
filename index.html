@@ -282,6 +282,79 @@
     font-family: var(--font-mono);
   }
 
+  .recent-updates{
+    margin-top: 48px;
+  }
+  .recent-updates-tab{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background: var(--ink);
+    color: var(--cream-paper);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    padding: 10px 22px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+  .recent-updates-body{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .recent-card{
+    background: var(--white);
+    border: 1.5px solid var(--ink);
+    border-radius: 20px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .recent-card:hover{ transform: translateY(-6px); box-shadow: 8px 8px 0 var(--orange-mid); }
+  .recent-thumb{
+    height: 160px;
+    overflow:hidden;
+    position:relative;
+  }
+  .recent-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .recent-thumb .recent-ep-badge{
+    position:absolute; left:14px; bottom:14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--white);
+    background: var(--ribbon);
+    padding: 5px 12px;
+    border-radius: 20px;
+  }
+  .recent-info{ padding: 20px 22px 24px; flex:1; display:flex; flex-direction:column; }
+  .recent-info .recent-date{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--orange-deep);
+  }
+  .recent-info h4{
+    font-family: var(--font-display);
+    font-size: 18px;
+    line-height:1.5;
+    margin: 8px 0 10px;
+  }
+  .recent-info p{
+    font-size: 13.5px;
+    color:#4a3a2a;
+    flex:1;
+  }
+  .recent-info .recent-read{
+    margin-top: 14px;
+    font-size: 12px;
+    font-family: var(--font-mono);
+    color: var(--ink);
+  }
+  @media (max-width: 900px){
+    .recent-updates-body{ grid-template-columns: 1fr; }
+  }
+
   /* ---------- sns ---------- */
   .sns-grid{
     display:grid;
@@ -432,6 +505,48 @@
           </p>
           <div class="tags"><span>哲学・思想</span><span>飲食店巡り</span><span>アニメ鑑賞</span></div>
         </div>
+      </div>
+    </div>
+
+    <div class="recent-updates">
+      <div class="recent-updates-tab">直近3回の更新記事</div>
+      <div class="recent-updates-body">
+        <a class="recent-card" href="https://note.com/clever_sedum972/n/n039a266a66ac" target="_blank" rel="noopener">
+          <div class="recent-thumb">
+            <img src="https://assets.st-note.com/production/uploads/images/289568056/rectangle_large_type_2_f09e0d58477122efe5c91b64f3fa450e.jpeg?width=500&quality=90" alt="第52回 壁 後半">
+            <span class="recent-ep-badge">EP.52</span>
+          </div>
+          <div class="recent-info">
+            <div class="recent-date">2026.06.26</div>
+            <h4>テーマ：壁（後半）</h4>
+            <p>「壁」というテーマの後編。国家や市民社会、個人にとって壁がどう関わってきたかを、前編に続いてざっくりと語ります。</p>
+            <div class="recent-read">noteで読む →</div>
+          </div>
+        </a>
+        <a class="recent-card" href="https://note.com/clever_sedum972/n/ne6f36e7763f7" target="_blank" rel="noopener">
+          <div class="recent-thumb">
+            <img src="https://assets.st-note.com/production/uploads/images/289569011/rectangle_large_type_2_57270fbd3c39acd62e30013573f2add3.jpeg?width=500&quality=90" alt="第51回 壁 前半">
+            <span class="recent-ep-badge">EP.51</span>
+          </div>
+          <div class="recent-info">
+            <div class="recent-date">2026.06.20</div>
+            <h4>テーマ：壁（前半）</h4>
+            <p>安部公房の代表作にも触れながら、「壁」という無機物が歴史の中で人間や想像力とどう関わってきたかを考える回。</p>
+            <div class="recent-read">noteで読む →</div>
+          </div>
+        </a>
+        <a class="recent-card" href="https://note.com/clever_sedum972/n/ncc47736c06a5" target="_blank" rel="noopener">
+          <div class="recent-thumb">
+            <img src="https://assets.st-note.com/production/uploads/images/278835756/rectangle_large_type_2_8953f4710240d8d4899947ca96b23411.jpeg?width=500&quality=90" alt="第49・50回 読書">
+            <span class="recent-ep-badge">EP.49・50</span>
+          </div>
+          <div class="recent-info">
+            <div class="recent-date">2026.05.15</div>
+            <h4>テーマ：読書</h4>
+            <p>記念すべき第50回、テーマは「読書」そのもの。2人の読書遍歴や影響を受けた作品を、かなり個人的な話も交えて振り返ります。</p>
+            <div class="recent-read">noteで読む →</div>
+          </div>
+        </a>
       </div>
     </div>
   </div>
